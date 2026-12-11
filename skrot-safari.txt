@@ -1,0 +1,9 @@
+(async function(){try{
+const node=document.querySelector('article')||document.querySelector('main')||document.body;
+const copy=node.cloneNode(true);
+copy.querySelectorAll('script,style,nav,footer,aside,form,button,iframe,[hidden],noscript').forEach(n=>n.remove());
+for(const a of copy.querySelectorAll('a[href]')){try{a.setAttribute('href',new URL(a.getAttribute('href'),location.href).href)}catch{a.removeAttribute('href')}}
+const imgs=[...copy.querySelectorAll('img')];
+await Promise.all(imgs.map(async (im,i)=>{try{if(i>=20)throw Error();const url=new URL(im.getAttribute('data-src')||im.getAttribute('src'),location.href);const r=await fetch(url,{signal:AbortSignal.timeout(4500)});const b=await r.blob();if(!/^image\/(png|jpeg|gif|webp)$/.test(b.type)||b.size>1500000)throw Error();const data=await new Promise((ok,no)=>{const f=new FileReader();f.onload=()=>ok(f.result);f.onerror=no;f.readAsDataURL(b)});im.setAttribute('src',data);im.removeAttribute('srcset')}catch{im.remove()}}));
+completion(JSON.stringify({title:document.querySelector('h1')?.textContent.trim()||document.title,url:location.href,author:document.querySelector('meta[name="author"]')?.content||'',text:copy.textContent.trim(),html:copy.innerHTML}));
+}catch(e){completion(JSON.stringify({error:String(e)}))}})();

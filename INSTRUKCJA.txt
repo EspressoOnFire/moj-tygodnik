@@ -1,0 +1,14 @@
+MÓJ TYGODNIK 0.1 — instalacja na iPhone
+1. Rozpakuj ZIP w aplikacji Pliki. Na github.com załóż konto i publiczne repozytorium moj-tygodnik. W Safari w razie potrzeby wybierz Witryna na komputer.
+2. Add file > Upload files. Wgraj index.html, app.js, sw.js, manifest.json, icon.png do katalogu głównego repozytorium. Commit changes. Nie wgrywaj swoich artykułów ani kopii zapasowych.
+3. Settings > Pages > Deploy from a branch > main > / (root) > Save. Otwórz adres wskazany przez GitHub po wdrożeniu.
+4. Safari > Udostępnij > Dodaj do ekranu początkowego. Uruchom ikonę, dodaj testowy artykuł ręcznie. Sprawdź ponowne uruchomienie w trybie samolotowym.
+5. Skróty: nowy skrót Zapisz artykuł, w szczegółach włącz pokazywanie w arkuszu udostępniania, przyjmuj strony internetowe Safari. Dodaj akcję Uruchom JavaScript na stronie internetowej, jako wejście wybierz wejście skrótu. Wklej kod z skrot-safari.txt. W razie potrzeby w ustawieniach Skrótów zezwól na uruchamianie skryptów.
+6. Dodaj akcję Ustaw nazwę, nazwij wynik JavaScriptu artykul.json. Dodaj Zapisz plik, wybierz folder iCloud Drive lub Na moim iPhonie. W Safari otwórz artykuł i uruchom skrót z menu udostępniania. W PWA wybierz Dodaj > Import JSON i zapisany plik. Ekstrakcja jest heurystyczna, nie jest silnikiem Safari Reader. Możesz również wkleić tekst ręcznie.
+7. Gazeta: zaznacz artykuły w kolejności czytania, wybierz Utwórz i udostępnij EPUB. Wybierz Mail lub zapisz w Plikach i dołącz ręcznie do wiadomości. Wyślij na swój adres Send to Kindle z adresu zatwierdzonego w ustawieniach Amazon. Alternatywnie użyj https://www.amazon.com/sendtokindle.
+8. Ustawienia > Eksport kopii JSON. Zapisuj kopię regularnie poza PWA. Import kopii dopisuje artykuły, nie zastępuje istniejących.
+9. Cotygodniowe przypomnienie: w aplikacji Przypomnienia utwórz zadanie powtarzane co tydzień, np. w niedzielę o 19:00.
+Ograniczenia: tekst bez ilustracji i oryginalnego formatowania, brak automatycznego importu i wysyłki, brak synchronizacji, brak graficznej okładki EPUB. Nie testowano na fizycznym iPhonie ani na Kindle. Kod hostingu publiczny, dane lokalne; kopie zapisane w iCloud podlegają zasadom iCloud.
+
+WERSJA 0.2
+Zastąp pliki hostingu nowymi plikami, zachowując ten sam adres. Przed aktualizacją wyeksportuj kopię biblioteki. Zamknij i ponownie otwórz PWA po aktualizacji. Zastąp kod JavaScript w Skrócie zawartością nowego skrot-safari.txt. Import nadal przez JSON w aplikacji Pliki. Obrazy są pobierane tylko gdy witryna na to pozwala (maks. 20, 1,5 MB każdy). Ekstrakcja heurystyczna, nie Mozilla Readability. Archiwum wydań jest lokalne; kopia JSON obejmuje artykuły, nie wydania. Zachowuj EPUB również w Plikach. Numer wydania zwiększa się przy generowaniu, nawet jeśli anulujesz wysyłkę. Nie testowano na iOS ani Kindle.

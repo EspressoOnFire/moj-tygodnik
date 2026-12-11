@@ -1,5 +1,5 @@
-const C='tygodnik-v0.10.2';
-const files=['./','./index.html','./app.js?v=0.10.2','./manifest.json','./icon.png','./version.json'];
+const C='tygodnik-v0.10.3';
+const files=['./','./index.html','./app.js?v=0.10.3','./manifest.json','./icon.png','./version.json'];
 self.addEventListener('install',e=>e.waitUntil((async()=>{const c=await caches.open(C);await c.addAll(files.map(u=>new Request(u,{cache:'reload'})));await self.skipWaiting();})()));
 self.addEventListener('activate',e=>e.waitUntil((async()=>{for(const k of await caches.keys())if(k.startsWith('tygodnik-')&&k!==C)await caches.delete(k);await self.clients.claim();})()));
 self.addEventListener('fetch',e=>{const r=e.request,u=new URL(r.url);if(r.method!=='GET'||u.origin!==location.origin||!u.href.startsWith(self.registration.scope))return;if(u.pathname.endsWith('/version.json'))return;e.respondWith((async()=>{const c=await caches.open(C);try{const response=await fetch(r,{cache:'no-cache'});if(response.ok)return response;throw Error('HTTP');}catch{const hit=await c.match(r);if(hit)return hit;if(r.mode==='navigate')return (await c.match('./index.html'))||Response.error();return Response.error();}})());});

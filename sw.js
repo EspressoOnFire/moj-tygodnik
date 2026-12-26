@@ -1,6 +1,6 @@
 'use strict';
 // An immutable, scoped application shell: never cache articles, imports, or third-party requests.
-const VERSION='1.1.1';
+const VERSION='1.5';
 const SCOPE=self.registration.scope;
 const PREFIX='tygodnik:'+SCOPE+':';
 const CACHE=PREFIX+VERSION;
